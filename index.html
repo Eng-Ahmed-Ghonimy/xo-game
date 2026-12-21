@@ -11,30 +11,6 @@
   <main>
     <h1>Tic-Tac-Toe <span class="x">X</span><span class="o">O</span></h1>
 
-    <section class="controls" aria-label="Game settings">
-      <div class="row">
-        <span class="label" id="lbl-mode">Opponent</span>
-        <div class="seg" role="group" aria-labelledby="lbl-mode">
-          <button type="button" id="mode-cpu" aria-pressed="true">Computer</button>
-          <button type="button" id="mode-2p" aria-pressed="false">Friend</button>
-        </div>
-      </div>
-      <div class="row" id="row-level">
-        <span class="label" id="lbl-level">Level</span>
-        <div class="seg" role="group" aria-labelledby="lbl-level">
-          <button type="button" id="lvl-easy" aria-pressed="false">Easy</button>
-          <button type="button" id="lvl-hard" aria-pressed="true">Unbeatable</button>
-        </div>
-      </div>
-      <div class="row" id="row-side">
-        <span class="label" id="lbl-side">You play</span>
-        <div class="seg" role="group" aria-labelledby="lbl-side">
-          <button type="button" class="sx" id="side-x" aria-pressed="true">X (first)</button>
-          <button type="button" class="so" id="side-o" aria-pressed="false">O (second)</button>
-        </div>
-      </div>
-    </section>
-
     <p class="status" id="status" role="status" aria-live="polite"></p>
 
     <div class="board-wrap">
