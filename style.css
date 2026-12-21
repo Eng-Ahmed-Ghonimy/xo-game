@@ -79,3 +79,6 @@ h1 {
         font-size: 2rem;
     }
 }
+.cell.winner {
+    background-color: #b8e6c8;
+}

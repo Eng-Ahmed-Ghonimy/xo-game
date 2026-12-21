@@ -39,3 +39,56 @@ function handleClick(event) {
 
 createBoard();
 
+const winningCombinations = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+
+    [0, 4, 8],
+    [2, 4, 6]
+];
+function checkWinner() {
+    for (const combination of winningCombinations) {
+        const [a, b, c] = combination;
+
+        if (
+            board[a] !== "" &&
+            board[a] === board[b] &&
+            board[b] === board[c]
+        ) {
+            return combination;
+        }
+    }
+
+    return null;
+}
+function checkGameResult() {
+    const winningLine = checkWinner();
+
+    if (winningLine) {
+        gameOver = true;
+        statusElement.textContent =
+            `Player ${board[winningLine[0]]} wins!`;
+
+        winningLine.forEach(index => {
+            boardElement.children[index].classList.add("winner");
+        });
+
+        return true;
+    }
+
+    if (board.every(cell => cell !== "")) {
+        gameOver = true;
+        statusElement.textContent = "It's a draw!";
+        return true;
+    }
+
+    return false;
+    if (checkGameResult()) {
+    return;
+    }
+}
