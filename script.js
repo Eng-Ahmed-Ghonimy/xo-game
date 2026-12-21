@@ -31,6 +31,10 @@ function handleClick(event) {
     event.currentTarget.textContent = currentPlayer;
     event.currentTarget.disabled = true;
 
+    if (checkGameResult()) {
+        return;
+    }
+
     currentPlayer = currentPlayer === "X" ? "O" : "X";
 
     statusElement.textContent =
@@ -66,43 +70,58 @@ function checkWinner() {
 
     return null;
 }
+
 function checkGameResult() {
     const winningLine = checkWinner();
 
+    // Check if a player wins
     if (winningLine) {
         gameOver = true;
-        statusElement.textContent =
-            `Player ${board[winningLine[0]]} wins!`;
 
+        const winner = board[winningLine[0]];
+
+        statusElement.textContent = `Player ${winner} wins!`;
+
+        // Highlight winning cells
         winningLine.forEach(index => {
             boardElement.children[index].classList.add("winner");
         });
-        const scores = {
-            X: 0,
-            O: 0,
-            D: 0
-        };
 
-        function updateScore() {
-            document.getElementById("score-x").textContent = scores.X;
-            document.getElementById("score-o").textContent = scores.O;
-            document.getElementById("score-d").textContent = scores.D;
-        }
+        // Update winner's score
+        scores[winner]++;
+        updateScore();
 
         return true;
     }
 
+    // Check if the game is a draw
     if (board.every(cell => cell !== "")) {
         gameOver = true;
+
         statusElement.textContent = "It's a draw!";
+
+        // Update draw score
+        scores.D++;
+        updateScore();
+
         return true;
     }
 
     return false;
-    if (checkGameResult()) {
-    return;
-    }
 }
+
+const scores = {
+    X: 0,
+    O: 0,
+    D: 0
+};
+
+function updateScore() {
+    document.getElementById("score-x").textContent = scores.X;
+    document.getElementById("score-o").textContent = scores.O;
+    document.getElementById("score-d").textContent = scores.D;
+}
+
 function restartGame() {
     board.fill("");
     currentPlayer = "X";
