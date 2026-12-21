@@ -1,10 +1,26 @@
+
 const board = Array(9).fill("");
 let currentPlayer = "X";
 let gameOver = false;
 
+// Score tracking
+const scores = {
+    X: 0,
+    O: 0,
+    D: 0
+};
+
 const boardElement = document.getElementById("board");
 const statusElement = document.getElementById("status");
 
+// Update scoreboard
+function updateScore() {
+    document.getElementById("score-x").textContent = scores.X;
+    document.getElementById("score-o").textContent = scores.O;
+    document.getElementById("score-d").textContent = scores.D;
+}
+
+// Create game board
 function createBoard() {
     boardElement.innerHTML = "";
 
@@ -20,6 +36,7 @@ function createBoard() {
     }
 }
 
+// Handle player moves
 function handleClick(event) {
     const index = Number(event.currentTarget.dataset.index);
 
@@ -41,20 +58,19 @@ function handleClick(event) {
         `Player ${currentPlayer}'s turn`;
 }
 
-createBoard();
-
+// Winning combinations
 const winningCombinations = [
     [0, 1, 2],
     [3, 4, 5],
     [6, 7, 8],
-
     [0, 3, 6],
     [1, 4, 7],
     [2, 5, 8],
-
     [0, 4, 8],
     [2, 4, 6]
 ];
+
+// Check winner
 function checkWinner() {
     for (const combination of winningCombinations) {
         const [a, b, c] = combination;
@@ -71,36 +87,33 @@ function checkWinner() {
     return null;
 }
 
+// Check game result
 function checkGameResult() {
     const winningLine = checkWinner();
 
-    // Check if a player wins
     if (winningLine) {
         gameOver = true;
 
         const winner = board[winningLine[0]];
 
-        statusElement.textContent = `Player ${winner} wins!`;
+        statusElement.textContent =
+            `Player ${winner} wins!`;
 
-        // Highlight winning cells
         winningLine.forEach(index => {
             boardElement.children[index].classList.add("winner");
         });
 
-        // Update winner's score
         scores[winner]++;
         updateScore();
 
         return true;
     }
 
-    // Check if the game is a draw
     if (board.every(cell => cell !== "")) {
         gameOver = true;
 
         statusElement.textContent = "It's a draw!";
 
-        // Update draw score
         scores.D++;
         updateScore();
 
@@ -110,18 +123,7 @@ function checkGameResult() {
     return false;
 }
 
-const scores = {
-    X: 0,
-    O: 0,
-    D: 0
-};
-
-function updateScore() {
-    document.getElementById("score-x").textContent = scores.X;
-    document.getElementById("score-o").textContent = scores.O;
-    document.getElementById("score-d").textContent = scores.D;
-}
-
+// Restart current game
 function restartGame() {
     board.fill("");
     currentPlayer = "X";
@@ -132,6 +134,7 @@ function restartGame() {
     createBoard();
 }
 
+// Reset all scores
 function resetScore() {
     scores.X = 0;
     scores.O = 0;
@@ -141,8 +144,13 @@ function resetScore() {
     restartGame();
 }
 
+// Button events
 document.getElementById("again")
     .addEventListener("click", restartGame);
 
 document.getElementById("reset")
     .addEventListener("click", resetScore);
+
+// Start game
+createBoard();
+restartGame();
