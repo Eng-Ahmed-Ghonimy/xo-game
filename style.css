@@ -52,3 +52,30 @@ h1 {
     cursor: default;
 }
 
+#again {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: none;
+    background-color: #1a2938;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#again:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 420px) {
+    main {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .cell {
+        font-size: 2rem;
+    }
+}
