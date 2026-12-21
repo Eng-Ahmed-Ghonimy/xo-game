@@ -77,6 +77,17 @@ function checkGameResult() {
         winningLine.forEach(index => {
             boardElement.children[index].classList.add("winner");
         });
+        const scores = {
+            X: 0,
+            O: 0,
+            D: 0
+        };
+
+        function updateScore() {
+            document.getElementById("score-x").textContent = scores.X;
+            document.getElementById("score-o").textContent = scores.O;
+            document.getElementById("score-d").textContent = scores.D;
+        }
 
         return true;
     }
@@ -92,3 +103,27 @@ function checkGameResult() {
     return;
     }
 }
+function restartGame() {
+    board.fill("");
+    currentPlayer = "X";
+    gameOver = false;
+
+    statusElement.textContent = "Player X's turn";
+
+    createBoard();
+}
+
+function resetScore() {
+    scores.X = 0;
+    scores.O = 0;
+    scores.D = 0;
+
+    updateScore();
+    restartGame();
+}
+
+document.getElementById("again")
+    .addEventListener("click", restartGame);
+
+document.getElementById("reset")
+    .addEventListener("click", resetScore);
