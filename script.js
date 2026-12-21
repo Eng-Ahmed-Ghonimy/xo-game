@@ -51,3 +51,18 @@ const winningCombinations = [
     [0, 4, 8],
     [2, 4, 6]
 ];
+function checkWinner() {
+    for (const combination of winningCombinations) {
+        const [a, b, c] = combination;
+
+        if (
+            board[a] !== "" &&
+            board[a] === board[b] &&
+            board[b] === board[c]
+        ) {
+            return combination;
+        }
+    }
+
+    return null;
+}
