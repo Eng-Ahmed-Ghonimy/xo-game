@@ -19,3 +19,23 @@ function createBoard() {
         boardElement.appendChild(cell);
     }
 }
+
+function handleClick(event) {
+    const index = Number(event.currentTarget.dataset.index);
+
+    if (gameOver || board[index] !== "") {
+        return;
+    }
+
+    board[index] = currentPlayer;
+    event.currentTarget.textContent = currentPlayer;
+    event.currentTarget.disabled = true;
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+    statusElement.textContent =
+        `Player ${currentPlayer}'s turn`;
+}
+
+createBoard();
+
