@@ -66,3 +66,29 @@ function checkWinner() {
 
     return null;
 }
+function checkGameResult() {
+    const winningLine = checkWinner();
+
+    if (winningLine) {
+        gameOver = true;
+        statusElement.textContent =
+            `Player ${board[winningLine[0]]} wins!`;
+
+        winningLine.forEach(index => {
+            boardElement.children[index].classList.add("winner");
+        });
+
+        return true;
+    }
+
+    if (board.every(cell => cell !== "")) {
+        gameOver = true;
+        statusElement.textContent = "It's a draw!";
+        return true;
+    }
+
+    return false;
+    if (checkGameResult()) {
+    return;
+    }
+}
